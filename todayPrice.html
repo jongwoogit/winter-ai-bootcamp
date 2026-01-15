@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <title>AI 시장 분석 진단</title>
+    <link rel="stylesheet" href="todayPriceStyle.css">
+</head>
+
+<body>
+
+    <div class="ml-analysis-card">
+        <div class="card-header">
+            <div class="title-group">
+                <span class="main-title">ML Feature Analysis</span>
+                <span class="core-tag">LIGHTGBM CORE</span>
+            </div>
+            <div class="date-display" id="rt-date">Loading date...</div>
+        </div>
+
+        <hr class="divider">
+
+        <div class="indicator-item">
+            <div class="label-row">
+                <span class="indicator-title">시세 변동폭 (Spread)</span>
+                <b class="indicator-value" id="rt-spread-val">0원</b>
+            </div>
+
+            <div class="formula-container">
+                <span class="formula-badge">Logic: Max Price - Min Price</span>
+            </div>
+
+            <div class="bar-container">
+                <div class="bar-fill purple" id="rt-spread-bar" style="width: 0%;"></div>
+            </div>
+        </div>
+
+        <div class="indicator-item">
+            <div class="label-row">
+                <span class="indicator-title">고품질 선호도 (Premium)</span>
+                <b class="indicator-value" id="rt-premium-val">0점</b>
+            </div>
+            <div class="formula-container">
+                <span class="formula-badge">Logic: Max Price / Mean Price</span>
+            </div>
+            <div class="bar-container">
+                <div id="rt-premium-bar" class="bar-fill blue" style="width: 0%;"></div>
+            </div>
+        </div>
+
+        <div class="indicator-item">
+            <div class="label-row">
+                <span class="indicator-title">오늘의 평균가 (Mean Price)</span>
+                <b class="indicator-value" id="rt-mean-val">0원</b>
+            </div>
+            <div class="formula-container">
+                <span class="formula-badge">Logic: Sum(Price) / Count(Transaction)</span>
+            </div>
+            <div class="bar-container">
+                <div id="rt-mean-bar" class="bar-fill teal" style="width: 0%;"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="comment-section">
+        <div class="ai-label">AI PREDICTION</div>
+        <p class="comment-text" id="rt-comment">시장의 특징적 피처를 분석 중입니다...</p>
+    </div>
+    </div>
+
+    <script src="todayPriceScript.js"></script>
+
+</body>
+</html>
