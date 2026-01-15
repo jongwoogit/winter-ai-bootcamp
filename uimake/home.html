@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Do+Hyeon&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f7f8fc;
+        --card: #ffffff;
+        --text: #111827;
+        --muted: #7c8aa5;
+        --line: #e5eaf3;
+        --accent: #2f6bff;
+        --accent-soft: #e9f0ff;
+        --danger: #ff5c71;
+        --danger-soft: #ffe9ed;
+        --shadow: 0 8px 24px rgba(16, 24, 40, 0.08);
+        --radius: 20px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Space Grotesk", "Do Hyeon", sans-serif;
+        color: var(--text);
+        background: radial-gradient(circle at 10% 10%, #f1f6ff, transparent 50%),
+          radial-gradient(circle at 90% 20%, #ffeef1, transparent 55%),
+          radial-gradient(circle at 50% 100%, #eef6ff, transparent 55%),
+          var(--bg);
+        min-height: 100vh;
+      }
+
+      .page {
+        max-width: none;
+        width: 100%;
+        margin: 0;
+        padding: 28px 28px 60px;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 20px;
+        margin-bottom: 24px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .badges {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      .badge {
+        padding: 6px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 600;
+        border: 1px solid transparent;
+        background: #eff3ff;
+        color: #3450c4;
+      }
+
+      .badge.active {
+        background: #e7fff6;
+        color: #0d8d63;
+        border-color: #baf2dd;
+      }
+
+      .topmeta {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        text-align: right;
+      }
+
+      .topmeta .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        border-radius: 14px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        font-size: 12px;
+        color: var(--muted);
+        box-shadow: var(--shadow);
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+
+      .card {
+        background: var(--card);
+        border-radius: var(--radius);
+        border: 1px solid var(--line);
+        padding: 22px;
+        box-shadow: var(--shadow);
+        min-height: 340px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        animation: rise 0.7s ease both;
+      }
+
+      .card:nth-child(2) {
+        animation-delay: 0.08s;
+      }
+
+      .card:nth-child(3) {
+        animation-delay: 0.16s;
+      }
+
+      .card:nth-child(4) {
+        animation-delay: 0.24s;
+      }
+
+      .card.wide {
+        grid-column: span 2;
+      }
+
+      .card-header {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .card-title {
+        font-size: 12px;
+        color: var(--muted);
+        letter-spacing: 0.5px;
+        font-weight: 600;
+        text-transform: uppercase;
+      }
+
+      .card-subtitle {
+        margin-top: 6px;
+        font-size: 14px;
+        color: #2b3a5c;
+        font-weight: 600;
+      }
+
+      .tag {
+        font-size: 11px;
+        padding: 6px 10px;
+        border-radius: 10px;
+        background: var(--accent-soft);
+        color: #2446c7;
+        font-weight: 600;
+        height: fit-content;
+      }
+
+      .tag.danger {
+        background: var(--danger-soft);
+        color: #d63b57;
+      }
+
+      .big-value {
+        text-align: center;
+      }
+
+      .big-value .label {
+        font-size: 12px;
+        color: var(--muted);
+        font-weight: 600;
+      }
+
+      .big-value .number {
+        font-size: 40px;
+        font-weight: 700;
+        margin: 8px 0;
+      }
+
+      .value-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 14px;
+        border-radius: 12px;
+        background: #f4f6fb;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .value-row strong {
+        color: #1d2a44;
+      }
+
+      .value-row.alert {
+        background: var(--danger-soft);
+        color: #d63b57;
+      }
+
+      .score-wrap {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+
+      .ring {
+        --size: 74px;
+        --val: 0turn;
+        width: var(--size);
+        height: var(--size);
+        border-radius: 50%;
+        background: conic-gradient(var(--accent) var(--val), #e9edf7 0);
+        display: grid;
+        place-items: center;
+      }
+
+      .ring::after {
+        content: "";
+        width: calc(var(--size) - 18px);
+        height: calc(var(--size) - 18px);
+        border-radius: 50%;
+        background: white;
+        box-shadow: inset 0 0 0 1px #eef2fb;
+      }
+
+      .ring-value {
+        position: absolute;
+        font-size: 18px;
+        font-weight: 700;
+        color: #1f2d50;
+      }
+
+      .score-text h3 {
+        margin: 0;
+        font-size: 15px;
+      }
+
+      .score-text p {
+        margin: 6px 0 0;
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.4;
+      }
+
+      .score-list {
+        margin: 0;
+        padding-left: 14px;
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+
+      .score-list li {
+        margin-bottom: 4px;
+      }
+
+      .dual-score {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+
+      .score-block {
+        border-radius: 16px;
+        border: 1px solid var(--line);
+        padding: 16px;
+        background: #fbfcff;
+      }
+
+      .chart-card {
+        padding: 20px 24px 26px;
+      }
+
+      .chart-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .chart-sub {
+        font-size: 12px;
+        color: var(--muted);
+        font-weight: 600;
+      }
+
+      .legend {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .legend span {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-weight: 600;
+      }
+
+      .legend-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+      }
+
+      .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+      }
+
+      .chart-wrap {
+        margin-top: 12px;
+        background: linear-gradient(180deg, #ffffff 0%, #fbfcff 100%);
+        border-radius: 16px;
+        padding: 12px 12px 10px;
+        border: 1px solid #eef2fb;
+        position: relative;
+      }
+
+      .chart-tooltip {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        padding: 10px 12px;
+        border-radius: 14px;
+        background: #ffffff;
+        border: 1px solid #eef2fb;
+        box-shadow: 0 12px 24px rgba(15, 23, 42, 0.12);
+        font-size: 12px;
+        color: #1f2937;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(6px);
+        transition: opacity 0.2s ease, transform 0.2s ease;
+        z-index: 2;
+      }
+
+      .chart-tooltip.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .chart-tooltip h4 {
+        margin: 0 0 6px;
+        font-size: 12px;
+        color: #1f2937;
+      }
+
+      .chart-tooltip ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 4px;
+      }
+
+      .chart-tooltip li {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: #64748b;
+        font-size: 11px;
+        font-weight: 600;
+      }
+
+      .tooltip-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+      }
+
+      .chart-marker line {
+        stroke: #e2e8f0;
+        stroke-dasharray: 3 5;
+      }
+
+      .chart-marker circle {
+        stroke: #ffffff;
+        stroke-width: 2;
+      }
+
+      .auction-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .auction-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        margin-top: 16px;
+        align-items: end;
+      }
+
+      .auction-cell {
+        background: #f8f9fd;
+        border-radius: 14px;
+        padding: 16px;
+        text-align: center;
+      }
+
+      .auction-cell .label {
+        font-size: 12px;
+        color: var(--muted);
+        font-weight: 600;
+      }
+
+      .auction-cell .price {
+        margin-top: 8px;
+        font-size: 26px;
+        font-weight: 700;
+      }
+
+      .auction-cell .note {
+        margin-top: 4px;
+        font-size: 11px;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+      }
+
+      .auction-cell.red .price {
+        color: var(--danger);
+      }
+
+      .auction-cell.blue .price {
+        color: #274ee8;
+      }
+
+      .auction-cell.gray .price {
+        color: #97a3b9;
+      }
+
+      .auction-card {
+        display: flex;
+        flex-direction: column;
+        min-height: 280px;
+      }
+
+      .ring.red {
+        background: conic-gradient(var(--danger) var(--val), #fde6ea 0);
+      }
+
+      @keyframes rise {
+        from {
+          transform: translateY(12px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+
+      @media (max-width: 960px) {
+        .cards {
+          grid-template-columns: 1fr;
+        }
+
+        .topbar {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .topmeta {
+          text-align: left;
+        }
+
+        .auction-row {
+          grid-template-columns: 1fr;
+        }
+
+        .dual-score {
+          grid-template-columns: 1fr;
+        }
+
+        .card.wide {
+          grid-column: span 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <div class="brand">
+          <div class="badges">
+            <span class="badge active">INTELLIGENCE ACTIVE</span>
+            <span class="badge">ENSEMBLE MODE</span>
+          </div>
+        </div>
+        <div class="topmeta">
+          <div class="pill">
+            MODEL TRAINING CYCLE
+            <strong>Quarterly (v2.5.Q1)</strong>
+          </div>
+          <div class="pill">
+            MODEL STATUS
+            <strong style="color: #2f6bff">LightGBM</strong>
+          </div>
+        </div>
+      </header>
+
+      <section class="cards">
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Market Price Range</div>
+              <div class="card-subtitle">현재 시장 가격 대역</div>
+            </div>
+            <div class="tag">업데이트됨</div>
+          </div>
+
+          <div class="value-row alert">
+            최고가(MAX)
+            <strong id="max-price">4,940 KRW</strong>
+          </div>
+
+          <div class="big-value">
+            <div class="label">시장 평균 가격 (MEAN)</div>
+            <div class="number" id="mean-price">
+              2,805 <span style="font-size: 18px">KRW</span>
+            </div>
+          </div>
+
+          <div class="value-row">
+            최저가(MIN)
+            <strong id="min-price">1,620 KRW</strong>
+          </div>
+        </article>
+
+        <article class="card auction-card">
+          <div class="auction-top">
+            <div>
+              <div class="card-title">AI 다음 경매 예측 매트릭스</div>
+              <div class="card-subtitle">TARGET HORIZON: T+1 NEXT MARKET DAY</div>
+            </div>
+          </div>
+
+          <div class="auction-row">
+            <div class="auction-cell red">
+              <div class="label">최고가 예측 (UPPER BAND)</div>
+              <div class="price" id="forecast-max">5,167원</div>
+              <div class="note">Premium Target</div>
+            </div>
+            <div class="auction-cell blue">
+              <div class="label">평균가 예측 (MARKET MEAN)</div>
+              <div class="price" id="forecast-mean">2,252원</div>
+              <div class="note">Equilibrium Price</div>
+            </div>
+            <div class="auction-cell gray">
+              <div class="label">최저가 예측 (LOWER BAND)</div>
+              <div class="price" id="forecast-min">1,055원</div>
+              <div class="note">Support Line</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card wide">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Strategic Scores</div>
+              <div class="card-subtitle">출하/매입 효율화 지수</div>
+            </div>
+            <div class="tag">Composite View</div>
+          </div>
+
+          <div class="dual-score">
+            <div class="score-block">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Farmer Strategic Score</div>
+                  <div class="card-subtitle">출하 최적화 지수</div>
+                </div>
+                <div class="tag danger">Based on Premium & Pressure</div>
+              </div>
+
+              <div class="score-wrap">
+                <div class="ring red" id="farmer-ring" style="--val: 0turn">
+                  <div class="ring-value" id="farmer-score">--</div>
+                </div>
+                <div class="score-text">
+                  <h3>물량 조절 필요</h3>
+                  <p>수요-공급 압력이 높아 조정이 권장됩니다.</p>
+                  <ul class="score-list">
+                    <li>PREMIUM RATIO: --</li>
+                    <li>LOW PRESSURE: --</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="score-block">
+              <div class="card-header">
+                <div>
+                  <div class="card-title">Buyer Stock Efficiency</div>
+                  <div class="card-subtitle">매입 효율화 점수</div>
+                </div>
+                <div class="tag">Based on Spread & Dumping</div>
+              </div>
+
+              <div class="score-wrap">
+                <div class="ring" id="buyer-ring" style="--val: 0turn">
+                  <div class="ring-value" id="buyer-score">--</div>
+                </div>
+                <div class="score-text">
+                  <h3>최소량 유지</h3>
+                  <p>분산 매입 전략을 유지하는 것이 유리합니다.</p>
+                  <ul class="score-list">
+                    <li>LOW PRESSURE: --</li>
+                    <li>SPREAD: --</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card wide chart-card">
+          <div class="chart-header">
+            <div>
+              <div class="card-title">가격 추세 및 예측 밴드</div>
+              <div class="chart-sub">3-POINT MARKET LIFECYCLE ANALYSIS</div>
+            </div>
+            <div class="legend">
+              <span>
+                <i class="legend-dot" style="background: #e11d48"></i>최고가
+              </span>
+              <span>
+                <i class="legend-dot" style="background: #3b82f6"></i>평균가
+              </span>
+              <span>
+                <i class="legend-dot" style="background: #94a3b8"></i>최저가
+              </span>
+            </div>
+          </div>
+
+          <div class="chart-wrap">
+            <div class="chart-tooltip" id="trend-tooltip">
+              <h4 id="trend-title">지난 시장</h4>
+              <ul>
+                <li>
+                  <span class="tooltip-dot" style="background: #e11d48"></span>
+                  최고가: <span id="trend-max">0</span>
+                </li>
+                <li>
+                  <span class="tooltip-dot" style="background: #94a3b8"></span>
+                  최저가: <span id="trend-min">0</span>
+                </li>
+                <li>
+                  <span class="tooltip-dot" style="background: #3b82f6"></span>
+                  평균가: <span id="trend-mean">0</span>
+                </li>
+              </ul>
+            </div>
+            <svg
+              id="trend-chart"
+              viewBox="0 0 980 280"
+              width="100%"
+              height="280"
+              aria-label="가격 밴드 그래프"
+            >
+              <defs>
+                <linearGradient id="colorMax" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="5%" stop-color="#e11d48" stop-opacity="0.1" />
+                  <stop offset="95%" stop-color="#e11d48" stop-opacity="0" />
+                </linearGradient>
+                <linearGradient id="colorMean" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="5%" stop-color="#3b82f6" stop-opacity="0.1" />
+                  <stop offset="95%" stop-color="#3b82f6" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+
+              <g id="trend-grid"></g>
+              <g id="trend-axis"></g>
+
+              <path id="trend-area-max" fill="url(#colorMax)"></path>
+              <path id="trend-area-mean" fill="url(#colorMean)"></path>
+
+              <path
+                id="trend-line-max"
+                fill="none"
+                stroke="#e11d48"
+                stroke-width="3"
+              ></path>
+              <path
+                id="trend-line-mean"
+                fill="none"
+                stroke="#3b82f6"
+                stroke-width="3"
+              ></path>
+              <path
+                id="trend-line-min"
+                fill="none"
+                stroke="#94a3b8"
+                stroke-width="2"
+                stroke-dasharray="4 4"
+              ></path>
+
+              <g id="trend-markers"></g>
+            </svg>
+          </div>
+        </article>
+      </section>
+    </div>
+  </body>
+  <script>
+    const currentCsvPath = "26_Q1freesia_sol.csv";
+    const forecastCsvPath = "forecast_Q1_2026_total.csv";
+
+    const trendData = [
+      { name: "지난 시장", max: 5500, mean: 2828, min: 1620 },
+      { name: "현재 시장", max: 4940, mean: 2805, min: 1620 },
+      { name: "다음 시장", max: 5167, mean: 2252, min: 1055 },
+    ];
+
+    const formatNumber = (value) =>
+      new Intl.NumberFormat("ko-KR").format(Number(value));
+
+    const parseCsvRows = (csvText) => {
+      const lines = csvText.trim().split(/\r?\n/);
+      if (lines.length < 2) return [];
+      const headers = lines[0].split(",").map((h) => h.trim());
+      return lines.slice(1).map((line) => {
+        const values = line.split(",");
+        return headers.reduce((acc, key, idx) => {
+          acc[key] = values[idx]?.trim();
+          return acc;
+        }, {});
+      });
+    };
+
+    const updateMarketPriceRange = (row) => {
+      const maxPrice = document.getElementById("max-price");
+      const meanPrice = document.getElementById("mean-price");
+      const minPrice = document.getElementById("min-price");
+      if (!maxPrice || !meanPrice || !minPrice) return;
+
+      const max = Number(row.max_amount);
+      const min = Number(row.min_amount);
+      const mean = Number(row.mean);
+      maxPrice.textContent = `${formatNumber(max)} KRW`;
+      meanPrice.innerHTML = `${formatNumber(mean)} <span style="font-size: 18px">KRW</span>`;
+      minPrice.textContent = `${formatNumber(min)} KRW`;
+    };
+
+    const updateForecastMatrix = (row) => {
+      const maxEl = document.getElementById("forecast-max");
+      const meanEl = document.getElementById("forecast-mean");
+      const minEl = document.getElementById("forecast-min");
+      if (!maxEl || !meanEl || !minEl) return;
+
+      const max = Math.round(Number(row.max));
+      const mean = Math.round(Number(row.mean));
+      const min = Math.round(Number(row.min));
+      maxEl.textContent = `${formatNumber(max)}원`;
+      meanEl.textContent = `${formatNumber(mean)}원`;
+      minEl.textContent = `${formatNumber(min)}원`;
+    };
+
+    const getForecastFromDom = () => {
+      const parseValue = (id) => {
+        const el = document.getElementById(id);
+        if (!el) return null;
+        const raw = el.textContent.replace(/[^\d.]/g, "");
+        return raw ? Number(raw) : null;
+      };
+
+      const max = parseValue("forecast-max");
+      const mean = parseValue("forecast-mean");
+      const min = parseValue("forecast-min");
+      if (max === null || mean === null || min === null) return null;
+      return { max, mean, min };
+    };
+
+    const updateStrategicScores = (targetRow, rows = []) => {
+      const farmerScoreEl = document.getElementById("farmer-score");
+      const buyerScoreEl = document.getElementById("buyer-score");
+      const farmerRing = document.getElementById("farmer-ring");
+      const buyerRing = document.getElementById("buyer-ring");
+      if (!farmerScoreEl || !buyerScoreEl || !farmerRing || !buyerRing) return;
+      if (!targetRow) return;
+
+      const hasRows = rows.length > 0;
+      if (!hasRows) {
+        farmerScoreEl.textContent = "--";
+        buyerScoreEl.textContent = "--";
+        farmerRing.style.setProperty("--val", "0turn");
+        buyerRing.style.setProperty("--val", "0turn");
+        return;
+      }
+      const features = hasRows
+        ? rows.map((row) => {
+            const max = Number(row.max);
+            const mean = Number(row.mean);
+            const min = Number(row.min);
+            return {
+              spread: max - min,
+              premium_ratio: mean ? max / mean : 0,
+              low_pressure: mean - min,
+              mean,
+            };
+          })
+        : [];
+
+      const minMax = (key) => {
+        if (!hasRows) return null;
+        const values = features.map((item) => item[key]);
+        return { min: Math.min(...values), max: Math.max(...values) };
+      };
+
+      const normalize = (value, min, max) => {
+        if (max === min) return 0;
+        return (value - min) / (max - min);
+      };
+
+      const targetMax = Number(targetRow.max);
+      const targetMean = Number(targetRow.mean);
+      const targetMin = Number(targetRow.min);
+      const target = {
+        spread: targetMax - targetMin,
+        premium_ratio: targetMean ? targetMax / targetMean : 0,
+        low_pressure: targetMean - targetMin,
+      };
+
+      const spreadRange = minMax("spread") || { min: 0, max: target.spread * 2 || 1 };
+      const premiumRange = minMax("premium_ratio") || {
+        min: 0,
+        max: target.premium_ratio * 2 || 1,
+      };
+      const lowPressureRange = minMax("low_pressure") || {
+        min: 0,
+        max: target.low_pressure * 2 || 1,
+      };
+      const meanRange = minMax("mean") || { min: 0, max: targetMean * 2 || 1 };
+
+      const normSpread = normalize(target.spread, spreadRange.min, spreadRange.max);
+      const normPremium = normalize(
+        target.premium_ratio,
+        premiumRange.min,
+        premiumRange.max
+      );
+      const normLowPressure = normalize(
+        target.low_pressure,
+        lowPressureRange.min,
+        lowPressureRange.max
+      );
+      const normMean = normalize(targetMean, meanRange.min, meanRange.max);
+
+      const farmerScore =
+        normMean * 0.5 + normPremium * 0.3 + (1 - normLowPressure) * 0.2;
+      const buyerScore =
+        (1 - normMean) * 0.4 + normLowPressure * 0.4 + (1 - normSpread) * 0.2;
+
+      const clampScore = (value) =>
+        Math.max(0, Math.min(100, Math.round(value * 100)));
+
+      const farmerValue = clampScore(farmerScore);
+      const buyerValue = clampScore(buyerScore);
+
+      farmerScoreEl.textContent = farmerValue;
+      buyerScoreEl.textContent = buyerValue;
+      farmerRing.style.setProperty("--val", `${farmerValue / 100}turn`);
+      buyerRing.style.setProperty("--val", `${buyerValue / 100}turn`);
+    };
+
+    const loadForecastCsv = async (currentDate) => {
+      try {
+        const response = await fetch(forecastCsvPath, { cache: "no-store" });
+        if (!response.ok) {
+          updateStrategicScores(getForecastFromDom());
+          return;
+        }
+        const text = await response.text();
+        const rows = parseCsvRows(text);
+        if (!rows.length) {
+          updateStrategicScores(getForecastFromDom());
+          return;
+        }
+
+        let targetIndex = rows.findIndex((row) => row.date === currentDate);
+        if (targetIndex >= 0) {
+          targetIndex += 1;
+        } else {
+          targetIndex = rows.findIndex((row) => row.auction_count === "7");
+        }
+
+        if (targetIndex < 0 || targetIndex >= rows.length) {
+          updateStrategicScores(getForecastFromDom());
+          return;
+        }
+        updateForecastMatrix(rows[targetIndex]);
+        updateStrategicScores(rows[targetIndex], rows);
+      } catch (error) {
+        console.error("Forecast CSV load failed", error);
+        updateStrategicScores(getForecastFromDom());
+      }
+    };
+
+    const loadLatestCsv = async () => {
+      try {
+        const response = await fetch(currentCsvPath, { cache: "no-store" });
+        if (!response.ok) {
+          updateStrategicScores(getForecastFromDom());
+          return;
+        }
+        const text = await response.text();
+        const rows = parseCsvRows(text);
+        if (!rows.length) {
+          updateStrategicScores(getForecastFromDom());
+          return;
+        }
+        const latestRow = rows[rows.length - 1];
+        updateMarketPriceRange(latestRow);
+        if (latestRow.date) {
+          loadForecastCsv(latestRow.date);
+        } else {
+          updateStrategicScores(getForecastFromDom());
+        }
+      } catch (error) {
+        console.error("CSV load failed", error);
+        updateStrategicScores(getForecastFromDom());
+      }
+    };
+
+    const renderTrendChart = () => {
+      const svg = document.getElementById("trend-chart");
+      const grid = document.getElementById("trend-grid");
+      const axis = document.getElementById("trend-axis");
+      const markers = document.getElementById("trend-markers");
+      const tooltip = document.getElementById("trend-tooltip");
+      const tooltipTitle = document.getElementById("trend-title");
+      const tooltipMax = document.getElementById("trend-max");
+      const tooltipMin = document.getElementById("trend-min");
+      const tooltipMean = document.getElementById("trend-mean");
+      const areaMax = document.getElementById("trend-area-max");
+      const areaMean = document.getElementById("trend-area-mean");
+      const lineMax = document.getElementById("trend-line-max");
+      const lineMean = document.getElementById("trend-line-mean");
+      const lineMin = document.getElementById("trend-line-min");
+      if (!svg || !grid || !axis || !markers) return;
+
+      const width = 980;
+      const height = 280;
+      const padding = { top: 30, right: 40, bottom: 40, left: 70 };
+      const plotWidth = width - padding.left - padding.right;
+      const plotHeight = height - padding.top - padding.bottom;
+
+      const maxValue = Math.max(...trendData.map((item) => item.max)) * 1.1;
+      const minValue = 0;
+
+      const xStep = plotWidth / (trendData.length - 1);
+      const scaleX = (index) => padding.left + xStep * index;
+      const scaleY = (value) =>
+        padding.top + plotHeight - ((value - minValue) / (maxValue - minValue)) * plotHeight;
+
+      grid.innerHTML = "";
+      axis.innerHTML = "";
+      markers.innerHTML = "";
+
+      const yTicks = 4;
+      for (let i = 0; i <= yTicks; i += 1) {
+        const value = Math.round((maxValue / yTicks) * i / 100) * 100;
+        const y = scaleY(value);
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        line.setAttribute("x1", padding.left);
+        line.setAttribute("x2", width - padding.right);
+        line.setAttribute("y1", y);
+        line.setAttribute("y2", y);
+        line.setAttribute("stroke", "#f1f5f9");
+        line.setAttribute("stroke-dasharray", "3 3");
+        grid.appendChild(line);
+
+        const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        label.setAttribute("x", 20);
+        label.setAttribute("y", y + 4);
+        label.setAttribute("fill", "#94a3b8");
+        label.setAttribute("font-size", "12");
+        label.setAttribute("font-weight", "600");
+        label.textContent = value.toLocaleString();
+        axis.appendChild(label);
+      }
+
+      trendData.forEach((item, index) => {
+        const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        label.setAttribute("x", scaleX(index));
+        label.setAttribute("y", height - 8);
+        label.setAttribute("fill", "#64748b");
+        label.setAttribute("font-size", "12");
+        label.setAttribute("font-weight", "700");
+        label.setAttribute(
+          "text-anchor",
+          index === 0 ? "start" : index === trendData.length - 1 ? "end" : "middle"
+        );
+        label.textContent = item.name;
+        axis.appendChild(label);
+      });
+
+      const buildPath = (key) =>
+        trendData
+          .map((item, index) => {
+            const x = scaleX(index);
+            const y = scaleY(item[key]);
+            return `${index === 0 ? "M" : "L"} ${x} ${y}`;
+          })
+          .join(" ");
+
+      const buildArea = (key) => {
+        const top = buildPath(key);
+        const endX = scaleX(trendData.length - 1);
+        const baseY = scaleY(minValue);
+        const startX = scaleX(0);
+        return `${top} L ${endX} ${baseY} L ${startX} ${baseY} Z`;
+      };
+
+      areaMax.setAttribute("d", buildArea("max"));
+      areaMean.setAttribute("d", buildArea("mean"));
+      lineMax.setAttribute("d", buildPath("max"));
+      lineMean.setAttribute("d", buildPath("mean"));
+      lineMin.setAttribute("d", buildPath("min"));
+
+      trendData.forEach((item, index) => {
+        const marker = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        marker.classList.add("chart-marker");
+        marker.dataset.index = index;
+
+        const x = scaleX(index);
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        line.setAttribute("x1", x);
+        line.setAttribute("x2", x);
+        line.setAttribute("y1", padding.top);
+        line.setAttribute("y2", height - padding.bottom);
+        marker.appendChild(line);
+
+        const circles = [
+          { key: "max", color: "#e11d48" },
+          { key: "mean", color: "#3b82f6" },
+          { key: "min", color: "#94a3b8" },
+        ];
+
+        circles.forEach((circleInfo) => {
+          const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+          circle.setAttribute("cx", x);
+          circle.setAttribute("cy", scaleY(item[circleInfo.key]));
+          circle.setAttribute("r", "4.5");
+          circle.setAttribute("fill", circleInfo.color);
+          marker.appendChild(circle);
+        });
+
+        marker.addEventListener("mouseenter", () => {
+          if (!tooltip) return;
+          tooltipTitle.textContent = item.name;
+          tooltipMax.textContent = item.max.toLocaleString();
+          tooltipMean.textContent = item.mean.toLocaleString();
+          tooltipMin.textContent = item.min.toLocaleString();
+          tooltip.style.left = `${Math.min(x + 16, width - 220)}px`;
+          tooltip.classList.add("show");
+        });
+
+        marker.addEventListener("mouseleave", () => {
+          tooltip.classList.remove("show");
+        });
+
+        markers.appendChild(marker);
+      });
+    };
+
+    updateStrategicScores(getForecastFromDom());
+    loadLatestCsv();
+    renderTrendChart();
+  </script>
+</html>

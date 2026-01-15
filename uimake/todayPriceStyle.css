@@ -1,0 +1,136 @@
+.ml-analysis-card {
+    width: 320px;
+    padding: 16px;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 1px solid #e1e4e8;
+    font-family: 'Pretendard', -apple-system, sans-serif;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.card-header {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.main-title {
+    font-size: 14px;
+    font-weight: 800;
+    color: #1f2328;
+    letter-spacing: -0.5px;
+}
+
+.core-tag {
+    font-size: 10px;
+    font-weight: 700;
+    background: #969696;
+    color: #ffffff;
+    padding: 2px 6px;
+    border-radius: 4px;
+    width: fit-content;
+    margin-top: 2px;
+}
+
+.date-display {
+    font-size: 11px;
+    color: #34373b;
+    margin-top: 4px;
+}
+
+.divider {
+    border: 0;
+    border-top: 1px solid #f0f2f5;
+    margin: 12px 0;
+}
+
+.indicator-item {
+    margin-bottom: 12px;
+}
+
+.label-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #444;
+}
+
+.bar-container {
+    height: 6px;
+    background: #f1f3f5;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    width: 0%;
+    transition: width 0.8s ease-out;
+}
+
+.purple {
+    background: #8250df;
+}
+
+.blue {
+    background: #0366d6;
+}
+
+.teal {
+    background: #2ea44f;
+}
+
+.comment-section {
+    margin-top: 16px;
+    padding: 12px;
+    background: #f6f8fa;
+    border-radius: 8px;
+}
+
+.ai-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #57606a;
+    margin-bottom: 4px;
+}
+
+.comment-text {
+    font-size: 11px;
+    line-height: 1.5;
+    color: #24292e;
+    margin: 0;
+}
+
+.formula-badge {
+    display: inline-block;
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+    /* 코딩용 폰트 느낌 */
+    font-size: 9px;
+    /* 작지만 선명하게 */
+    color: #6e7781;
+    /* 은은한 회색조 */
+    background-color: #f6f8fa;
+    /* 아주 연한 회색 배경 */
+    padding: 2px 6px;
+    /* 좌우 여백 */
+    border: 1px solid #d0d7de;
+    /* 깔끔한 테두리 */
+    border-radius: 6px;
+    /* 약간 둥근 모서리 */
+    margin-top: 5px;
+    /* 위쪽 지표와의 간격 */
+    letter-spacing: 0;
+    /* 수식은 자간을 넓히지 않음 */
+    font-weight: 500;
+}
+
+/* 수식 앞에 'Logic:' 이라는 글자를 붙이고 싶을 때 사용 */
+.formula-label {
+    font-size: 9px;
+    font-weight: 700;
+    color: #57606a;
+    margin-right: 4px;
+    text-transform: uppercase;
+}

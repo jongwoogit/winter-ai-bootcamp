@@ -1,0 +1,1 @@
+window.uiIndicatorsRealtime = {"date": "2026-01-14", "indicators": {"spread": {"display_value": "3,320원", "bar_score": 46}, "premium": {"display_value": "1.76x", "bar_score": 86}, "mean_price": {"display_value": "2,805원", "bar_score": 20}}, "comment": "2026-01-14 기준 시장 지표를 분석 중입니다."};
